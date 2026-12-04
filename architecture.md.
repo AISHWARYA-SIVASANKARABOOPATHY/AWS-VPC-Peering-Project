@@ -1,0 +1,25 @@
+
+# AWS VPC Peering Architecture
+
+```mermaid
+flowchart LR
+    Internet((Internet)) --> IGW[Internet Gateway]
+
+    subgraph A["VPC A - 10.10.0.0/16"]
+        IGW --> Public["Public Subnet - 10.10.1.0/24"]
+        Public --> Bastion["Bastion Host - 10.10.1.10"]
+        PrivateA["Private Subnet - 10.10.2.0/24"]
+        AppA["App-A - 10.10.2.10"]
+        PrivateA --> AppA
+    end
+
+    subgraph B["VPC B - 10.20.0.0/16"]
+        PrivateB["Private Subnet - 10.20.1.0/24"]
+        AppB["App-B - 10.20.1.10"]
+        PrivateB --> AppB
+    end
+
+    AppA <-->|VPC Peering| AppB
+    Bastion -.->|SSH via private IP| AppA
+    Bastion -.->|SSH via private IP| AppB
+```
